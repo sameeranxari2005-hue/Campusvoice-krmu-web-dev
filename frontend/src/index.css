@@ -1,0 +1,719 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap');
+
+:root {
+  /* Oxford Collegiate Identity */
+  --navy: #0d2040;
+  --navy-dark: #071326;
+  --navy-light: #163261;
+  --navy-subtle: #f0f4fa;
+
+  --gold: #b45309;
+  --gold-accent: #d97706;
+  --gold-light: #fef3c7;
+  --gold-border: #fde68a;
+
+  --primary: var(--navy);
+  --primary-hover: var(--navy-light);
+  --primary-light: var(--navy-subtle);
+
+  --success: #15803d;
+  --success-light: #ecfdf5;
+  --success-border: #a7f3d0;
+
+  --warning: #b45309;
+  --warning-light: #fffbeb;
+  --warning-border: #fde68a;
+
+  --danger: #b91c1c;
+  --danger-light: #fef2f2;
+  --danger-border: #fecaca;
+
+  /* Archival Ground & Surfaces */
+  --background: #fbfaf7;
+  --surface: #ffffff;
+  --surface-alt: #f6f4ee;
+  --border: #e6e1d7;
+  --border-hover: #cfc8bb;
+
+  /* Typography Colors */
+  --text: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --text-subtle: #9ca3af;
+
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+
+  /* Spring Physics Curves */
+  --spring-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --spring-bouncy: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --spring-pop: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  /* Archival Paper Elevation */
+  --shadow-sm: 0 1px 2px 0 rgba(13, 32, 64, 0.04);
+  --shadow: 0 2px 6px -1px rgba(13, 32, 64, 0.06), 0 1px 3px -1px rgba(13, 32, 64, 0.03);
+  --shadow-md: 0 6px 16px -3px rgba(13, 32, 64, 0.08), 0 2px 6px -2px rgba(13, 32, 64, 0.04);
+  --shadow-lg: 0 16px 28px -6px rgba(13, 32, 64, 0.12), 0 4px 10px -3px rgba(13, 32, 64, 0.05);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--background);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Institutional Header / Navigation Bar */
+.navbar-collegiate {
+  background: #ffffff;
+  border-bottom: 1.5px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 1px 3px rgba(13, 32, 64, 0.03);
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: all 0.15s ease;
+}
+
+.nav-link:hover {
+  color: var(--navy);
+  background-color: var(--surface-alt);
+}
+
+.nav-link.active {
+  color: var(--navy);
+  background-color: var(--navy-subtle);
+  border: 1px solid rgba(13, 32, 64, 0.12);
+}
+
+.container {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Institutional Cards with Spring Physics */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 1.5rem;
+}
+
+.card-hover {
+  transition: transform 220ms var(--spring-pop), border-color 180ms ease, box-shadow 220ms var(--spring-pop);
+  will-change: transform;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px) scale(1.008);
+  border-color: var(--border-hover);
+  box-shadow: 0 12px 24px -6px rgba(13, 32, 64, 0.12), 0 4px 8px -2px rgba(13, 32, 64, 0.05);
+}
+
+.card-hover:active {
+  transform: translateY(-1px) scale(0.99);
+  transition-duration: 80ms;
+}
+
+/* Docket ID Stamp with Interactive Rubber-Band */
+.docket-stamp {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--navy-subtle);
+  border: 1px solid rgba(13, 32, 64, 0.15);
+  border-radius: var(--radius-xs);
+  padding: 2px 7px;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: transform 160ms var(--spring-bouncy), background-color 150ms ease, border-color 150ms ease;
+  user-select: none;
+}
+
+.docket-stamp:hover {
+  background: #e2ecf9;
+  border-color: rgba(13, 32, 64, 0.35);
+  transform: translateY(-1px) scale(1.06);
+}
+
+.docket-stamp:active {
+  transform: scale(0.92);
+  transition-duration: 60ms;
+}
+
+.docket-stamp.copied {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #a7f3d0;
+  animation: rubberBand 400ms ease;
+}
+
+@keyframes rubberBand {
+  0% { transform: scale3d(1, 1, 1); }
+  30% { transform: scale3d(1.25, 0.75, 1); }
+  40% { transform: scale3d(0.75, 1.25, 1); }
+  50% { transform: scale3d(1.15, 0.85, 1); }
+  65% { transform: scale3d(0.95, 1.05, 1); }
+  75% { transform: scale3d(1.05, 0.95, 1); }
+  100% { transform: scale3d(1, 1, 1); }
+}
+
+/* Institutional Status Badges with Gen-Z Micro-tilt */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-xs);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 1px solid transparent;
+  transition: transform 150ms var(--spring-bouncy);
+}
+
+.badge:hover {
+  transform: scale(1.08) rotate(-1.5deg);
+}
+
+.badge-submitted { background: #f3f1ec; color: #57534e; border-color: #e7e5e4; }
+.badge-assigned { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+.badge-in-progress { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+.badge-under-review { background: #f3e8ff; color: #6b21a8; border-color: #e9d5ff; }
+.badge-resolved { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+.badge-rejected { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+
+.priority-low { background: #f3f1ec; color: #57534e; border-color: #e7e5e4; }
+.priority-medium { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+.priority-high { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+.priority-urgent {
+  background: #fef2f2;
+  color: #991b1b;
+  border-color: #fca5a5;
+  font-weight: 800;
+  animation: urgentPulse 2.2s infinite ease-in-out;
+}
+
+@keyframes urgentPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+/* Collegiate Tactile Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.15rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  text-decoration: none;
+  line-height: 1.25;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 140ms var(--spring-bouncy), background-color 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.btn:active {
+  transform: scale(0.95) translateY(0) !important;
+  transition-duration: 70ms;
+}
+
+.btn-primary {
+  background: var(--navy);
+  color: #ffffff;
+  border: 1px solid #071326;
+  box-shadow: 0 2px 4px rgba(13, 32, 64, 0.2);
+}
+.btn-primary:hover {
+  background: var(--navy-light);
+  border-color: var(--navy);
+  box-shadow: 0 4px 10px rgba(13, 32, 64, 0.28);
+}
+
+.btn-outline {
+  background: #ffffff;
+  border-color: var(--border);
+  color: #374151;
+}
+.btn-outline:hover {
+  background: var(--surface-alt);
+  border-color: var(--border-hover);
+  color: var(--navy);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #ffffff;
+}
+.btn-danger:hover {
+  background: #991b1b;
+}
+
+.btn-success {
+  background: var(--success);
+  color: #ffffff;
+}
+.btn-success:hover {
+  background: #166534;
+}
+
+/* Playful Bell Wiggle and Badge Bounce */
+.bell-wiggle {
+  position: relative;
+  transition: transform 150ms var(--spring-bouncy);
+}
+.bell-wiggle:hover {
+  transform: scale(1.12);
+}
+.bell-wiggle:hover svg,
+.bell-wiggle.has-unread svg {
+  animation: bellJiggle 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+@keyframes bellJiggle {
+  0% { transform: rotate(0); }
+  15% { transform: rotate(16deg); }
+  30% { transform: rotate(-14deg); }
+  45% { transform: rotate(12deg); }
+  60% { transform: rotate(-8deg); }
+  75% { transform: rotate(4deg); }
+  100% { transform: rotate(0); }
+}
+
+.badge-bounce {
+  animation: badgePop 0.45s var(--spring-bouncy);
+}
+@keyframes badgePop {
+  0% { transform: scale(0); }
+  70% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* Notification Popover Dropdown */
+.dropdown-popover {
+  position: absolute;
+  right: 0;
+  top: 46px;
+  width: 360px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 16px 36px -6px rgba(13, 32, 64, 0.18), 0 6px 12px -2px rgba(13, 32, 64, 0.06);
+  z-index: 60;
+  overflow: hidden;
+  transform-origin: top right;
+  animation: dropdownSpring 240ms var(--spring-bouncy) forwards;
+}
+@keyframes dropdownSpring {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Interactive Whistleblower Switch Card */
+.whistleblower-card-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  background: var(--surface-alt);
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  transition: all 180ms var(--spring-bouncy);
+  user-select: none;
+}
+
+.whistleblower-card-toggle:hover {
+  transform: translateY(-2px) scale(1.01);
+  border-color: rgba(13, 32, 64, 0.3);
+  background: #fdfcf9;
+}
+
+.whistleblower-card-toggle.active {
+  background: #f0f4fa;
+  border-color: var(--navy);
+  box-shadow: 0 4px 12px -2px rgba(13, 32, 64, 0.1);
+  transform: scale(1.015);
+}
+
+.toggle-switch-pill {
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  position: relative;
+  transition: background 180ms ease;
+  flex-shrink: 0;
+}
+
+.toggle-switch-pill.active {
+  background: var(--navy);
+}
+
+.toggle-switch-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  transition: transform 200ms var(--spring-bouncy);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.toggle-switch-pill.active .toggle-switch-dot {
+  transform: translateX(20px);
+}
+
+/* Form Controls */
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  color: #374151;
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: #ffffff;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-control:focus {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(13, 32, 64, 0.1);
+}
+
+/* Modals with Tactile Spring Entrance */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(13, 32, 64, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 1rem;
+  animation: modalOverlayIn 200ms ease-out forwards;
+}
+
+.modal-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  max-width: 580px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 45px -8px rgba(13, 32, 64, 0.22), 0 8px 16px -4px rgba(13, 32, 64, 0.08);
+  animation: modalCardIn 260ms var(--spring-pop) forwards;
+  transform-origin: center center;
+}
+
+@keyframes modalOverlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalCardIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.93) translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Bouncy Celebration Success Card */
+.bouncy-success-card {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  animation: celebrationPop 350ms var(--spring-bouncy) forwards;
+}
+
+@keyframes celebrationPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.7) translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.bouncy-icon-burst {
+  font-size: 3.5rem;
+  display: inline-block;
+  animation: rocketWobble 1.2s infinite ease-in-out;
+}
+
+@keyframes rocketWobble {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  50% { transform: translateY(-8px) rotate(6deg) scale(1.1); }
+}
+
+.sparkle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--navy-subtle);
+  color: var(--navy);
+  border: 1px solid rgba(13, 32, 64, 0.15);
+  margin: 4px;
+  animation: badgePop 0.4s var(--spring-bouncy);
+}
+
+/* Chat Thread Bubbles with Pop-in Entrance */
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: 380px;
+  overflow-y: auto;
+  padding: 1rem;
+  background: var(--surface-alt);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.chat-bubble {
+  max-width: 75%;
+  padding: 0.7rem 0.95rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  word-break: break-word;
+  animation: chatBubblePop 240ms var(--spring-bouncy) forwards;
+  transform-origin: bottom center;
+}
+
+@keyframes chatBubblePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.chat-bubble-me {
+  align-self: flex-end;
+  background: var(--navy);
+  color: #ffffff;
+  border-bottom-right-radius: 2px;
+}
+
+.chat-bubble-other {
+  align-self: flex-start;
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 2px;
+}
+
+/* Filter Toolbar */
+.filter-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  background: #ffffff;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+/* Ledger Stat Box */
+.stat-ledger {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+  transition: transform 180ms var(--spring-bouncy);
+}
+
+.stat-ledger:hover {
+  transform: translateY(-2px);
+}
+
+.stat-ledger-stripe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+
+/* Staggered Card Cascade Animation */
+.card-stagger-enter {
+  animation: cardSlideUp 320ms var(--spring-pop) backwards;
+  will-change: transform, opacity;
+}
+
+@keyframes cardSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Bouncy Filter Pill Buttons */
+.filter-pill-btn {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  user-select: none;
+  transition: all 160ms var(--spring-bouncy);
+}
+
+.filter-pill-btn:hover {
+  border-color: var(--navy);
+  color: var(--navy);
+  transform: translateY(-2px) scale(1.04);
+}
+
+.filter-pill-btn.active {
+  background: var(--navy) !important;
+  color: #ffffff !important;
+  border-color: var(--navy) !important;
+  transform: scale(1.03);
+  box-shadow: 0 2px 6px rgba(13, 32, 64, 0.22);
+  animation: pillPop 240ms var(--spring-bouncy);
+}
+
+@keyframes pillPop {
+  0% { transform: scale(0.9); }
+  60% { transform: scale(1.08); }
+  100% { transform: scale(1.03); }
+}
+
+/* Timeline Radar Pulse on Active Milestone */
+.timeline-pulse-ring {
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  background: rgba(13, 32, 64, 0.25);
+  animation: radarPing 1.8s infinite cubic-bezier(0, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+@keyframes radarPing {
+  75%, 100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* Confetti Burst in Celebration Modal */
+.confetti-wrapper {
+  position: relative;
+  width: 100%;
+  height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.confetti-particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  animation: explodeParticle 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes explodeParticle {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(0.6);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(1.1);
+  }
+}
