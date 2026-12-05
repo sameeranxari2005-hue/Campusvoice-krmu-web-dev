@@ -33,5 +33,5 @@
 ### Setup & Run Steps
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/sameeranxari2005-hue/](https://github.com/sameeranxari2005-hue/)<your-repo-name>.git
-   cd <your-repo-name>
+   git clone https://github.com/sameeranxari2005-hue/Campusvoice-krmu-web-dev.git
+cd Campusvoice-krmu-web-dev
